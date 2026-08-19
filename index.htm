@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="calculator">
+    <div class="screen">
+        <div id="operation"></div>
+        <div id="result">0</div>
+    </div>
+    <div class="buttons">
+        <button onclick="clearScreen()" class="gray">AC</button>
+        <button onclick="deleteNumber()" class="gray">DEL</button>
+        <button onclick="percent()" class="gray">%</button>
+        <button onclick="operator('/')" class="operator">÷</button>
+
+
+        <button onclick="number('7')">7</button>
+        <button onclick="number('8')">8</button>
+        <button onclick="number('9')">9</button>
+         
+        <button onclick="operator('*')" class="operator">×</button>
+
+
+        <button onclick="number('4')">
+            4
+        </button>
+
+        <button onclick="number('5')">
+            5
+        </button>
+
+        <button onclick="number('6')">
+            6
+        </button>
+
+        <button onclick="operator('-')" class="operator">
+            −
+        </button>
+
+
+        <button onclick="number('1')">
+            1
+        </button>
+
+        <button onclick="number('2')">
+            2
+        </button>
+
+        <button onclick="number('3')">
+            3
+        </button>
+
+        <button onclick="operator('+')" class="operator">
+            +
+        </button>
+
+
+        <button onclick="number('0')" class="zero">
+            0
+        </button>
+
+        <button onclick="number('.')">
+            .
+        </button>
+
+        <button onclick="calculate()" class="equal">
+            =
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+let currentNumber = "";
+let previousNumber = "";
+let selectedOperator = "";
+
+function number(value) {
+    if (currentNumber === "Error") {
+        currentNumber = "";
+    }
+    if (
+        value === "." &&
+        currentNumber.includes(".")
+    ) {
+        return;
+    }
+    if (
+        value === "." &&
+        currentNumber === ""
+    ) {
+        currentNumber = "0";
+    }
+    currentNumber += value;
+    show();
+
+}
+function operator(op) {
+    if (currentNumber === "") {
+        return;
+    }
+    if (previousNumber !== "") {
+        calculate();
+    }
+    previousNumber =currentNumber;
+    currentNumber = "";
+    selectedOperator =op;
+    show();
+}
+function calculate() {
+    if (
+        previousNumber === "" ||
+        currentNumber === "" ||
+        selectedOperator === ""
+    ) {
+        return;
+    }
+    let first =Number(previousNumber);
+    let second =Number(currentNumber);
+    let answer;
+    if (selectedOperator === "+") {
+        answer =first + second;
+    }
+    else if (selectedOperator === "-") {
+        answer =first - second;
+    }
+    else if (selectedOperator === "*") {
+        answer =first * second;
+    }
+    else if (selectedOperator === "/") {
+        if (second === 0) {
+            currentNumber ="Error";
+            previousNumber = "";
+            selectedOperator = "";
+            show();
+            return;
+
+        }
+        answer =first / second;
+
+    }
+    answer =Number(answer.toFixed(10));
+    currentNumber =answer.toString();
+    previousNumber = "";
+    selectedOperator = "";
+    show();
+}
+function deleteNumber() {
+    if (currentNumber === "Error") {
+        currentNumber = "";
+    }
+    else {
+        currentNumber =currentNumber.slice(0, -1);
+    }
+    show();
+}
+function clearScreen() {
+    currentNumber = "";
+    previousNumber = "";
+    selectedOperator = "";
+    show();
+}
+function percent() {
+
+    if (currentNumber === "") {
+        return;
+    }
+    currentNumber =(Number(currentNumber) / 100).toString();
+    show();
+}
+function show() {
+    let result =document.getElementById("result");
+    let operation =document.getElementById("operation");
+    result.innerText =
+        currentNumber || "0";
+    if (
+        previousNumber !== "" &&
+        selectedOperator !== ""
+    ) {
+        let symbol =selectedOperator;
+        if (selectedOperator === "*") {
+            symbol = "×";
+        }
+        if (selectedOperator === "/") {
+
+            symbol = "÷";
+        }
+        operation.innerText =
+            previousNumber + " " + symbol;
+    }
+    else {
+        operation.innerText = "";
+    }
+}
+</script>
+</body>
+</html>
+
